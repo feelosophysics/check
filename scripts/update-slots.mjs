@@ -19,9 +19,10 @@ const DEFAULT_SNAPSHOT = {
   '3634': { d30: ['19:45', '21:00'], d31: ['12:15', '21:00'], live: true },
   '3635': { d30: ['19:55'], d31: ['11:10', '12:25', '13:40', '16:10', '18:40', '19:55', '21:10'], live: true },
   '3636': { d30: ['20:05', '21:20'], d31: ['11:20', '12:35', '13:50', '15:05', '16:20', '17:35', '18:50', '21:20'], live: true },
-  '105':  { d30: [], d31: ['13:45', '17:30', '18:45', '21:15'], live: true },
   '2476': { d30: ['19:50', '21:05'], d31: ['14:50', '16:05', '17:20', '18:35', '19:50', '21:05'], live: true },
   '3847': { d30: ['20:05', '22:35'], d31: ['11:20', '13:50', '15:05', '16:20', '17:35', '18:50', '22:35'], live: true },
+  '1918': { d30: ['22:00'], d31: ['18:05', '19:25', '20:45', '22:00'], live: true },
+  '1949': { d30: ['20:55'], d31: ['15:35', '16:55', '18:15', '19:35', '22:10'], live: true },
   '2478': { d30: ['19:40', '21:05'], d31: ['15:25', '16:50', '18:15', '19:40', '21:05'], live: true },
 };
 
@@ -95,18 +96,17 @@ async function fetchMurderparkerBranch(jijem, date, matchers) {
   return out;
 }
 
-async function fetchPlaytheworldKonkuk(date) {
-  const url = `https://reservation.playthe.world/api/booking/stores/mtNDxcCKEJKFB1p7?date=${encodeURIComponent(date)}`;
+async function fetchReservCompanyStore(baseUrl, keycode, date, mapping) {
+  const url = `${baseUrl}/api/booking/stores/${encodeURIComponent(keycode)}?date=${encodeURIComponent(date)}`;
   const res = await fetchWithTimeout(url);
-  if (!res.ok) throw new Error(`Playtheworld HTTP ${res.status}`);
+  if (!res.ok) throw new Error(`${baseUrl} HTTP ${res.status}`);
   const json = await res.json();
   const themes = json?.data?.themes;
-  if (!Array.isArray(themes)) throw new Error('Playtheworld invalid payload');
+  if (!Array.isArray(themes)) throw new Error(`${baseUrl} invalid payload`);
 
-  const mapping = { '3847': 35 };
   const out = {};
-  for (const [coloryId, ptwId] of Object.entries(mapping)) {
-    const theme = themes.find((t) => Number(t.id) === ptwId);
+  for (const [coloryId, themeId] of Object.entries(mapping)) {
+    const theme = themes.find((t) => Number(t.id) === themeId);
     if (!theme || !Array.isArray(theme.slots)) continue;
     const times = theme.slots
       .filter((s) => {
@@ -144,11 +144,10 @@ async function main() {
 
   const errors = [];
 
-  // 1. Keyescape (US=2580, 네드=2114, 살랑살랑 연구소=105)
+  // 1. Keyescape (US=2580, 네드=2114)
   const keyTargets = [
     { id: '2580', zizum: 16, theme: 55 },
     { id: '2114', zizum: 14, theme: 48 },
-    { id: '105',  zizum: 3,  theme: 6 },
   ];
   for (const target of keyTargets) {
     try {
@@ -183,19 +182,25 @@ async function main() {
     }
   }
 
-  // 3. Playtheworld 건대점 (개수작=3847)
-  try {
-    const byDate = {};
-    for (const { key, date } of DATES) {
-      byDate[key] = await fetchPlaytheworldKonkuk(date);
-    }
-    for (const id of ['3847']) {
-      if (byDate.d30[id] !== undefined && byDate.d31[id] !== undefined) {
-        nextThemes[id] = { d30: byDate.d30[id], d31: byDate.d31[id], live: true };
+  // 3. Playtheworld 건대점 (개수작=3847) & Doorescape 이수역점 (검은조직=1918, S.O.S 정글=1949)
+  const reservConfigs = [
+    { name: 'Playtheworld', baseUrl: 'https://reservation.playthe.world', keycode: 'mtNDxcCKEJKFB1p7', mapping: { '3847': 35 } },
+    { name: 'Doorescape',   baseUrl: 'https://doorescape.co.kr',          keycode: 'h1i4d4YyEfBctnpQ', mapping: { '1918': 142, '1949': 143 } },
+  ];
+  for (const cfg of reservConfigs) {
+    try {
+      const byDate = {};
+      for (const { key, date } of DATES) {
+        byDate[key] = await fetchReservCompanyStore(cfg.baseUrl, cfg.keycode, date, cfg.mapping);
       }
+      for (const id of Object.keys(cfg.mapping)) {
+        if (byDate.d30[id] !== undefined && byDate.d31[id] !== undefined) {
+          nextThemes[id] = { d30: byDate.d30[id], d31: byDate.d31[id], live: true };
+        }
+      }
+    } catch (err) {
+      errors.push(`${cfg.name}: ${err.message}`);
     }
-  } catch (err) {
-    errors.push(`Playtheworld: ${err.message}`);
   }
 
   const now = new Date();
