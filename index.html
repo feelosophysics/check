@@ -807,8 +807,9 @@
       </div>
       <div class="meta-strip">
         <span><span class="live-dot"></span><strong>갱신 기준 시각</strong> <span id="updatedAtText">2026-12-30 21:23 KST</span></span>
+        <span><strong>공포도</strong> 전 테마 0–1/10 (공포 없음)</span>
         <span><strong>평점 출처</strong> 코로리방탈출(10점 만점)</span>
-        <span><strong>요금 기준</strong> 2인 일반 정가</span>
+        <span><strong>요금 기준</strong> 2인 기준 1인 정가</span>
         <span><strong>시간표 안내</strong> 12/31 예약 가능 타임만 표시 · 지난 시각 자동 제외</span>
       </div>
     </div>
@@ -910,7 +911,7 @@
         tags: ['장치방', '판타지·모험', '코미디'],
         synopsis: '궂은 날씨에 돌아오지 않는 친구 아버지를 찾아 나서는 소년 네드의 모험. 압도적인 공간 스케일과 연출로 손꼽히는 명작입니다.',
         fallbackSlots: {"live":true,"d31":["22:00"]},
-        note: '편한 복장 권장 · 공식 3인 추천(2인 가능)',
+        note: '편한 복장 권장 · 2인 가능',
         bookingUrl: 'https://www.keyescape.com/reservation.php',
         bookingLabel: '키이스케이프 예약',
         coloryUrl: 'https://colory.dev/themes/2114',
@@ -1060,7 +1061,7 @@
         tags: ['잠입·범죄', '정통 방탈출', '직관적 풀이'],
         synopsis: '호화 크루즈선에 잠입해 밀수품과 미술품을 노리는 잠입 미션 테마. 노후화 적고 깔끔하게 관리된 정통 방탈출입니다.',
         fallbackSlots: {"d31":["18:05","19:25","20:45","22:00"],"live":true},
-        note: '이수역 도보권 · 12/31 저녁 여유',
+        note: '이수역 도보권 · 3–4인 시 인당 1.9–2만',
         bookingUrl: 'https://doorescape.co.kr/reservation',
         bookingLabel: '도어이스케이프 예약',
         coloryUrl: 'https://colory.dev/themes/1918',
@@ -1085,7 +1086,7 @@
         tags: ['모험·탈출', '정통 방탈출', '직관적 풀이'],
         synopsis: '악어 떼의 습격으로 정글에 고립된 상황에서 탈출하는 모험 테마. 기본기에 충실한 구성으로 가볍게 즐기기 좋습니다.',
         fallbackSlots: {"d31":["15:35","16:55","18:15","19:35","22:10"],"live":true},
-        note: '이수역 도보권 · 12/31 오후–밤 여유',
+        note: '이수역 도보권 · 3–4인 시 인당 1.9–2만',
         bookingUrl: 'https://doorescape.co.kr/reservation',
         bookingLabel: '도어이스케이프 예약',
         coloryUrl: 'https://colory.dev/themes/1949',
@@ -1208,6 +1209,12 @@
       return `<div class="tt-row"><span class="tt-day">${label}</span><div class="tt-chips">${chips}</div></div>`;
     }
 
+    function getDifficultyLabel(difficulty) {
+      if (difficulty <= 4) return '쉬움';
+      if (difficulty <= 7) return '중상';
+      return '도전';
+    }
+
     function getShortStamp() {
       const m = String(state.updatedAtKst || '').match(/(\d{2}:\d{2})/);
       return m ? `${m[1]} 기준` : state.updatedAtKst;
@@ -1288,20 +1295,20 @@
 
               <div class="specs">
                 <div class="spec">
-                  <span class="spec-label">난이도 / 공포</span>
-                  <span class="spec-value ${isCaution ? 'is-caution' : ''}">${t.difficulty} / ${t.horror}</span>
+                  <span class="spec-label">난이도</span>
+                  <span class="spec-value ${isCaution ? 'is-caution' : ''}">${getDifficultyLabel(t.difficulty)} · ${t.difficulty}/10</span>
                 </div>
                 <div class="spec">
                   <span class="spec-label">인원</span>
                   <span class="spec-value ${t.playerCaution ? 'is-caution' : ''}">${t.players}</span>
                 </div>
                 <div class="spec">
-                  <span class="spec-label">오픈 / 시간</span>
-                  <span class="spec-value">${t.opened} · ${t.playtime}</span>
+                  <span class="spec-label">시간 · 오픈</span>
+                  <span class="spec-value">${t.playtime} · ${t.opened}</span>
                 </div>
                 <div class="spec">
-                  <span class="spec-label">2인 정가</span>
-                  <span class="spec-value">${t.price2p}</span>
+                  <span class="spec-label">요금 (2인 기준)</span>
+                  <span class="spec-value">${t.pricePerPerson}</span>
                 </div>
               </div>
 
@@ -1315,7 +1322,7 @@
                   ${ttSource}
                 </div>
                 ${renderTimeRow('12/31', '2026-12-31', slots.d31)}
-                <div class="slot-note">${t.note} (${t.pricePerPerson})</div>
+                <div class="slot-note">${t.note}</div>
               </div>
 
               <div class="card-actions">
@@ -1405,7 +1412,7 @@
           const slots = getThemeSlots(t);
           const u31 = getUpcomingTimes(slots.d31, '2026-12-31');
           const timeText = u31.length ? `12/31 ${u31.join(', ')}` : '예약 사이트 확인';
-          return `${i + 1}. ${t.title} (${t.venue}) · 평점 ${t.rating.toFixed(2)} · 난이도 ${t.difficulty} · 인원 ${t.players} · ${timeText}`;
+          return `${i + 1}. ${t.title} (${t.venue}) · 평점 ${t.rating.toFixed(2)} · 난이도 ${getDifficultyLabel(t.difficulty)}(${t.difficulty}/10) · 인원 ${t.players} · ${timeText}`;
         })
       ];
       const text = lines.join('\n');
