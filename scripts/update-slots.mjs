@@ -7,23 +7,22 @@ const SLOTS_PATH = path.resolve(__dirname, '..', 'slots.json');
 const SLOTS_JS_PATH = path.resolve(__dirname, '..', 'slots-data.js');
 
 const DATES = [
-  { key: 'd30', date: '2026-12-30' },
   { key: 'd31', date: '2026-12-31' },
 ];
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36';
 
 const DEFAULT_SNAPSHOT = {
-  '2580': { d30: [], d31: ['09:55'], live: true },
-  '2114': { d30: [], d31: ['22:00'], live: true },
-  '3634': { d30: ['19:45', '21:00'], d31: ['12:15', '21:00'], live: true },
-  '3635': { d30: ['19:55'], d31: ['11:10', '12:25', '13:40', '16:10', '18:40', '19:55', '21:10'], live: true },
-  '3636': { d30: ['20:05', '21:20'], d31: ['11:20', '12:35', '13:50', '15:05', '16:20', '17:35', '18:50', '21:20'], live: true },
-  '2476': { d30: ['19:50', '21:05'], d31: ['14:50', '16:05', '17:20', '18:35', '19:50', '21:05'], live: true },
-  '3847': { d30: ['20:05', '22:35'], d31: ['11:20', '13:50', '15:05', '16:20', '17:35', '18:50', '22:35'], live: true },
-  '1918': { d30: ['22:00'], d31: ['18:05', '19:25', '20:45', '22:00'], live: true },
-  '1949': { d30: ['20:55'], d31: ['15:35', '16:55', '18:15', '19:35', '22:10'], live: true },
-  '2478': { d30: ['19:40', '21:05'], d31: ['15:25', '16:50', '18:15', '19:40', '21:05'], live: true },
+  '2580': { d31: ['09:55'], live: true },
+  '2114': { d31: ['22:00'], live: true },
+  '3634': { d31: ['12:15', '18:30'], live: true },
+  '3635': { d31: ['11:10', '12:25', '13:40', '16:10', '18:40', '19:55', '21:10'], live: true },
+  '3636': { d31: ['11:20', '12:35', '13:50', '15:05', '16:20', '17:35', '18:50', '21:20'], live: true },
+  '2476': { d31: ['14:50', '16:05', '17:20', '18:35', '19:50', '21:05'], live: true },
+  '3847': { d31: ['11:20', '13:50', '15:05', '16:20', '17:35', '18:50', '22:35'], live: true },
+  '1918': { d31: ['18:05', '19:25', '20:45', '22:00'], live: true },
+  '1949': { d31: ['15:35', '16:55', '18:15', '19:35', '22:10'], live: true },
+  '2478': { d31: ['15:25', '16:50', '18:15', '19:40', '21:05'], live: true },
 };
 
 function formatKstNow(now = new Date()) {
@@ -137,8 +136,8 @@ async function main() {
   const previous = await loadPrevious();
   const nextThemes = structuredClone(DEFAULT_SNAPSHOT);
   for (const [id, prevVal] of Object.entries(previous)) {
-    if (nextThemes[id]) {
-      nextThemes[id] = { ...nextThemes[id], ...prevVal };
+    if (nextThemes[id] && Array.isArray(prevVal?.d31)) {
+      nextThemes[id] = { d31: prevVal.d31, live: Boolean(prevVal.live) };
     }
   }
 
@@ -173,8 +172,8 @@ async function main() {
         byDate[key] = await fetchMurderparkerBranch(cfg.jijem, date, cfg.matchers);
       }
       for (const id of Object.keys(cfg.matchers)) {
-        if (byDate.d30[id] !== undefined && byDate.d31[id] !== undefined) {
-          nextThemes[id] = { d30: byDate.d30[id], d31: byDate.d31[id], live: true };
+        if (byDate.d31?.[id] !== undefined) {
+          nextThemes[id] = { d31: byDate.d31[id], live: true };
         }
       }
     } catch (err) {
@@ -194,8 +193,8 @@ async function main() {
         byDate[key] = await fetchReservCompanyStore(cfg.baseUrl, cfg.keycode, date, cfg.mapping);
       }
       for (const id of Object.keys(cfg.mapping)) {
-        if (byDate.d30[id] !== undefined && byDate.d31[id] !== undefined) {
-          nextThemes[id] = { d30: byDate.d30[id], d31: byDate.d31[id], live: true };
+        if (byDate.d31?.[id] !== undefined) {
+          nextThemes[id] = { d31: byDate.d31[id], live: true };
         }
       }
     } catch (err) {
@@ -215,7 +214,7 @@ async function main() {
   await writeFile(SLOTS_JS_PATH, `window.__SLOTS_DATA__ = ${serialized};\n`, 'utf8');
   console.log(`Updated slots.json & slots-data.js at ${payload.updatedAtKst}`);
   for (const [id, data] of Object.entries(nextThemes)) {
-    console.log(`  [${id}] (${data.live ? 'LIVE' : 'SNAP'}) 12/30=[${data.d30.join(', ')}] | 12/31=[${data.d31.join(', ')}]`);
+    console.log(`  [${id}] (${data.live ? 'LIVE' : 'SNAP'}) 12/31=[${data.d31.join(', ')}]`);
   }
   if (errors.length > 0) {
     console.warn('Warnings (preserved previous slots for failed sources):');

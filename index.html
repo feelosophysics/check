@@ -519,11 +519,11 @@
 
     .specs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 10px;
       background: var(--surface-subtle);
       border-radius: var(--radius-md);
-      padding: 9px 10px;
+      padding: 10px 12px;
     }
 
     .spec {
@@ -806,10 +806,10 @@
         </div>
       </div>
       <div class="meta-strip">
-        <span><span class="live-dot"></span><strong>갱신 기준 시각</strong> <span id="updatedAtText">2026-12-30 20:50 KST</span></span>
+        <span><span class="live-dot"></span><strong>갱신 기준 시각</strong> <span id="updatedAtText">2026-12-30 21:23 KST</span></span>
         <span><strong>평점 출처</strong> 코로리방탈출(10점 만점)</span>
         <span><strong>요금 기준</strong> 2인 일반 정가</span>
-        <span><strong>시간표 안내</strong> 예약 가능한 타임만 표시 · 지난 시각 자동 제외</span>
+        <span><strong>시간표 안내</strong> 12/31 예약 가능 타임만 표시 · 지난 시각 자동 제외</span>
       </div>
     </div>
   </header>
@@ -824,12 +824,6 @@
           <button type="button" class="pill" data-region="이수">이수</button>
           <button type="button" class="pill" data-region="홍대">홍대</button>
           <button type="button" class="pill" data-region="건대">건대</button>
-        </div>
-        <div class="pill-group" role="group" aria-label="날짜 필터">
-          <span class="group-label">날짜</span>
-          <button type="button" class="pill active" data-day="all">전체</button>
-          <button type="button" class="pill" data-day="d30">오늘 12/30</button>
-          <button type="button" class="pill" data-day="d31">내일 12/31</button>
         </div>
       </div>
       <div class="right-controls">
@@ -883,13 +877,14 @@
         opened: '2021.06',
         openedNum: 202106,
         playtime: '65분',
+        players: '2–6명',
         price2p: '56,000원',
         pricePerPerson: '인당 28,000원',
         badge: '강남 추천 · 어워드 수상',
         badgeType: 'highlight',
         tags: ['장치방', '내레이션 연출', '판타지·감성'],
         synopsis: '판타지 동화 같은 분위기와 세련된 내레이션·장치 연출이 어우러진 대표작. 공포 없이 몰입감이 높고 2인 진행이 쾌적합니다.',
-        fallbackSlots: {"live":true,"d30":[],"d31":["09:55"]},
+        fallbackSlots: {"live":true,"d31":["09:55"]},
         note: '2인 플레이 쾌적 · 공포 0',
         bookingUrl: 'https://www.keyescape.com/reservation.php',
         bookingLabel: '키이스케이프 예약',
@@ -907,13 +902,14 @@
         opened: '2019.09',
         openedNum: 201909,
         playtime: '75분',
+        players: '2–6명 (3인+ 추천)',
         price2p: '56,000원',
         pricePerPerson: '인당 28,000원',
         badge: '어워드 수상',
         badgeType: 'highlight',
         tags: ['장치방', '판타지·모험', '코미디'],
         synopsis: '궂은 날씨에 돌아오지 않는 친구 아버지를 찾아 나서는 소년 네드의 모험. 압도적인 공간 스케일과 연출로 손꼽히는 명작입니다.',
-        fallbackSlots: {"live":true,"d30":[],"d31":["22:00"]},
+        fallbackSlots: {"live":true,"d31":["22:00"]},
         note: '편한 복장 권장 · 공식 3인 추천(2인 가능)',
         bookingUrl: 'https://www.keyescape.com/reservation.php',
         bookingLabel: '키이스케이프 예약',
@@ -931,13 +927,14 @@
         opened: '2023.04',
         openedNum: 202304,
         playtime: '60분',
+        players: '2–6명',
         price2p: '50,000원',
         pricePerPerson: '인당 25,000원',
         badge: '가볍게 추천 · 2023 신작',
         badgeType: 'highlight',
         tags: ['SF·판타지', '코미디', '활동성 높음'],
         synopsis: '아기자기한 인테리어와 활기찬 진행이 돋보이는 SF 판타지 모험 테마. 부담 없는 난이도로 가볍게 웃으며 즐기기 좋습니다.',
-        fallbackSlots: {"d30":["21:00"],"d31":["12:15","18:30"],"live":true},
+        fallbackSlots: {"d31":["12:15","18:30"],"live":true},
         note: '활동량 많아 편한 복장 권장',
         bookingUrl: 'http://murderparker.com/',
         bookingLabel: '머더파커 예약',
@@ -955,13 +952,14 @@
         opened: '2023.04',
         openedNum: 202304,
         playtime: '60분',
+        players: '2–6명',
         price2p: '50,000원',
         pricePerPerson: '인당 25,000원',
         badge: '2023 신작 · 고평점',
         badgeType: 'default',
         tags: ['판타지', '모험', '깔끔한 구성'],
         synopsis: '분명 집으로 가고 있었는데 낯선 세계에 떨어진 주인공의 판타지 모험. 깔끔한 동선과 적당히 머리 쓰는 재미가 균형 잡혀 있습니다.',
-        fallbackSlots: {"d30":[],"d31":["11:10","12:25","13:40","16:10","18:40","19:55","21:10"],"live":true},
+        fallbackSlots: {"d31":["11:10","12:25","13:40","16:10","18:40","19:55","21:10"],"live":true},
         note: '12/31 시간대 선택 폭 넓음',
         bookingUrl: 'http://murderparker.com/',
         bookingLabel: '머더파커 예약',
@@ -979,13 +977,14 @@
         opened: '2023.04',
         openedNum: 202304,
         playtime: '60분',
+        players: '2–6명',
         price2p: '50,000원',
         pricePerPerson: '인당 25,000원',
         badge: '2023 신작',
         badgeType: 'default',
         tags: ['모험·액션', '판타지', '문제방'],
         synopsis: '나눔으로 얻은 의문의 보물지도를 따라가는 보물찾기 탐험 테마. 경쾌한 모험 분위기와 직관적인 문제 구성이 특징입니다.',
-        fallbackSlots: {"d30":["21:20"],"d31":["11:20","12:35","13:50","15:05","16:20","17:35","18:50","21:20"],"live":true},
+        fallbackSlots: {"d31":["11:20","12:35","13:50","15:05","16:20","17:35","18:50","21:20"],"live":true},
         note: '12/31 낮–밤 시간대 여유',
         bookingUrl: 'http://murderparker.com/',
         bookingLabel: '머더파커 예약',
@@ -1003,13 +1002,14 @@
         opened: '2020.11',
         openedNum: 202011,
         playtime: '60분',
+        players: '2–6명',
         price2p: '44,000원',
         pricePerPerson: '인당 22,000원',
         badge: null,
         badgeType: 'default',
         tags: ['미스터리', '판타지', '자물쇠 위주'],
         synopsis: '제목과 달리 공포 테마가 아닌 미스터리·스토리형 문제방. 끊임없이 이어지는 자물쇠 풀이와 빠른 템포가 매력입니다.',
-        fallbackSlots: {"d30":["21:05"],"d31":["14:50","16:05","17:20","18:35","19:50","21:05"],"live":true},
+        fallbackSlots: {"d31":["14:50","16:05","17:20","18:35","19:50","21:05"],"live":true},
         note: '공포 아님 · 자물쇠 비율 높음',
         bookingUrl: 'http://murderparker.com/',
         bookingLabel: '머더파커 예약',
@@ -1027,13 +1027,14 @@
         opened: '2024.03',
         openedNum: 202403,
         playtime: '60분',
+        players: '2–6명',
         price2p: '44,000원',
         pricePerPerson: '인당 22,000원',
         badge: '2024 신작',
         badgeType: 'default',
         tags: ['코미디', '직관적 풀이', '깔끔한 시설'],
         synopsis: '재치 있는 콘셉트와 유쾌한 분위기로 가볍게 웃으며 풀 수 있는 건대 신작 코미디 테마입니다.',
-        fallbackSlots: {"d30":["12:35","13:50","15:05","16:20","18:50","20:05","22:35"],"d31":["11:20","13:50","15:05","16:20","17:35","18:50","22:35"],"live":true},
+        fallbackSlots: {"d31":["11:20","13:50","15:05","16:20","17:35","18:50","22:35"],"live":true},
         note: '2024 오픈 · 직관적 자물쇠 위주',
         bookingUrl: 'https://reservation.playthe.world/',
         bookingLabel: '플레이더월드 예약',
@@ -1051,13 +1052,14 @@
         opened: '2019.05',
         openedNum: 201905,
         playtime: '60분',
+        players: '2–6명',
         price2p: '44,000원',
         pricePerPerson: '인당 22,000원',
         badge: '강남 인접 · 7호선',
         badgeType: 'default',
         tags: ['잠입·범죄', '정통 방탈출', '직관적 풀이'],
         synopsis: '호화 크루즈선에 잠입해 밀수품과 미술품을 노리는 잠입 미션 테마. 노후화 적고 깔끔하게 관리된 정통 방탈출입니다.',
-        fallbackSlots: {"d30":["18:05","22:00"],"d31":["18:05","19:25","20:45","22:00"],"live":true},
+        fallbackSlots: {"d31":["18:05","19:25","20:45","22:00"],"live":true},
         note: '이수역 도보권 · 12/31 저녁 여유',
         bookingUrl: 'https://doorescape.co.kr/reservation',
         bookingLabel: '도어이스케이프 예약',
@@ -1075,13 +1077,14 @@
         opened: '2019.05',
         openedNum: 201905,
         playtime: '60분',
+        players: '2–6명',
         price2p: '44,000원',
         pricePerPerson: '인당 22,000원',
         badge: '강남 인접 · 7호선',
         badgeType: 'default',
         tags: ['모험·탈출', '정통 방탈출', '직관적 풀이'],
         synopsis: '악어 떼의 습격으로 정글에 고립된 상황에서 탈출하는 모험 테마. 기본기에 충실한 구성으로 가볍게 즐기기 좋습니다.',
-        fallbackSlots: {"d30":["14:20","15:35","19:35"],"d31":["15:35","16:55","18:15","19:35","22:10"],"live":true},
+        fallbackSlots: {"d31":["15:35","16:55","18:15","19:35","22:10"],"live":true},
         note: '이수역 도보권 · 12/31 오후–밤 여유',
         bookingUrl: 'https://doorescape.co.kr/reservation',
         bookingLabel: '도어이스케이프 예약',
@@ -1099,14 +1102,16 @@
         opened: '2020.11',
         openedNum: 202011,
         playtime: '70분',
+        players: '1–2명 권장 (최대 3인)',
+        playerCaution: true,
         price2p: '38,000원',
         pricePerPerson: '인당 19,000원',
         badge: '난이도 8 주의 · 9점대',
         badgeType: 'caution',
         tags: ['아케이드', '문제방', '70분'],
         synopsis: '혼방 전용으로 설계됐지만 2인도 쾌적하게 즐길 수 있는 70분 아케이드 문제방. 합리적인 가격과 높은 완성도가 강점입니다.',
-        fallbackSlots: {"d30":["21:05"],"d31":["15:25","16:50","18:15","19:40","21:05"],"live":true},
-        note: '난이도 8(도전적) · 별점 9.09',
+        fallbackSlots: {"d31":["15:25","16:50","18:15","19:40","21:05"],"live":true},
+        note: '난이도 8(도전적) · 4인 불가 · 별점 9.09',
         bookingUrl: 'http://murderparker.com/',
         bookingLabel: '머더파커 예약',
         coloryUrl: 'https://colory.dev/themes/2478',
@@ -1118,12 +1123,11 @@
 
     const state = {
       region: 'all',
-      day: 'all',
       maxDiff7: false,
       sort: 'recommend',
       picks: new Set(),
       liveSlots: initialSlotsData?.themes || null,
-      updatedAtKst: initialSlotsData?.updatedAtKst || '2026-12-30 20:50 KST'
+      updatedAtKst: initialSlotsData?.updatedAtKst || '2026-12-30 21:23 KST'
     };
 
     const grid = document.getElementById('cardGrid');
@@ -1181,9 +1185,6 @@
     function getFilteredThemes() {
       const list = THEMES.filter((t) => {
         if (state.region !== 'all' && t.region !== state.region) return false;
-        const slots = getThemeSlots(t);
-        if (state.day === 'd30' && getUpcomingTimes(slots.d30, '2026-12-30').length === 0) return false;
-        if (state.day === 'd31' && getUpcomingTimes(slots.d31, '2026-12-31').length === 0) return false;
         if (state.maxDiff7 && t.difficulty > 7) return false;
         return true;
       });
@@ -1291,6 +1292,10 @@
                   <span class="spec-value ${isCaution ? 'is-caution' : ''}">${t.difficulty} / ${t.horror}</span>
                 </div>
                 <div class="spec">
+                  <span class="spec-label">인원</span>
+                  <span class="spec-value ${t.playerCaution ? 'is-caution' : ''}">${t.players}</span>
+                </div>
+                <div class="spec">
                   <span class="spec-label">오픈 / 시간</span>
                   <span class="spec-value">${t.opened} · ${t.playtime}</span>
                 </div>
@@ -1306,10 +1311,9 @@
 
               <div class="timetable">
                 <div class="tt-head">
-                  <span>예약 가능 시간표</span>
+                  <span>12/31 예약 가능 시간표</span>
                   ${ttSource}
                 </div>
-                ${renderTimeRow('12/30', '2026-12-30', slots.d30)}
                 ${renderTimeRow('12/31', '2026-12-31', slots.d31)}
                 <div class="slot-note">${t.note} (${t.pricePerPerson})</div>
               </div>
@@ -1362,15 +1366,6 @@
       });
     });
 
-    document.querySelectorAll('[data-day]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('[data-day]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        state.day = btn.dataset.day;
-        render();
-      });
-    });
-
     document.getElementById('maxDiff7').addEventListener('change', (e) => {
       state.maxDiff7 = e.target.checked;
       render();
@@ -1408,13 +1403,9 @@
         '방탈출 관심 후보 공유',
         ...selected.map((t, i) => {
           const slots = getThemeSlots(t);
-          const u30 = getUpcomingTimes(slots.d30, '2026-12-30');
           const u31 = getUpcomingTimes(slots.d31, '2026-12-31');
-          const timeText = [
-            u30.length ? `12/30 ${u30.join(', ')}` : '',
-            u31.length ? `12/31 ${u31.join(', ')}` : ''
-          ].filter(Boolean).join(' / ') || '예약 사이트 확인';
-          return `${i + 1}. ${t.title} (${t.venue}) · 평점 ${t.rating.toFixed(2)} · 난이도 ${t.difficulty} · ${timeText}`;
+          const timeText = u31.length ? `12/31 ${u31.join(', ')}` : '예약 사이트 확인';
+          return `${i + 1}. ${t.title} (${t.venue}) · 평점 ${t.rating.toFixed(2)} · 난이도 ${t.difficulty} · 인원 ${t.players} · ${timeText}`;
         })
       ];
       const text = lines.join('\n');
